@@ -94,12 +94,22 @@ textInput.addEventListener('input', function(event) {
 
 // Task 2.2: Character Counter
 // Show how many characters have been typed (max 50)
+
+const charInput = document.querySelector('#char-input');
+const charCount = document.querySelector('#char-count');
+
 charInput.addEventListener('input', function(event) {
     const length = event.target.value.length;
     charCount.textContent = length + '/50';
 });
 
 // Task 2.3: Input Validation
+// - If input is empty, show red border and message "This field is required"
+// - If input has text, show green border and message "Looks good!"
+
+const validateInput = document.querySelector('#validate-input');
+const validationMessage = document.querySelector('#validation-message');
+
 validateInput.addEventListener('input', function(event) {
     const value = event.target.value;
     if (value === '') {
@@ -119,29 +129,22 @@ validateInput.addEventListener('input', function(event) {
 // ============================================
 
 // Task 3.1: Handle Form Submission
+// - Prevent the default form submission (page reload)
+// - Get values from all three inputs
+// - Display the values in the form-output div
+
+const userForm = document.querySelector('#user-form');
+const formOutput = document.querySelector('#form-output');
+const nameInput = document.querySelector('#name-input');
+const emailInput = document.querySelector('#email-input');
+const messageInput = document.querySelector('#message-input');
+
 userForm.addEventListener('submit', function(event) {
     event.preventDefault();
     const name = nameInput.value;
     const email = emailInput.value;
     const message = messageInput.value;
     formOutput.innerHTML = '<p><strong>Name:</strong> ' + name + '</p><p><strong>Email:</strong> ' + email + '</p><p><strong>Message:</strong> ' + message + '</p>';
-});
-
-    // Get values
-    const name = nameInput.value;
-    const email = emailInput.value;
-    const message = messageInput.value;
-
-    // Display the data
-    formOutput.innerHTML = `
-        <strong>Form Submitted!</strong><br>
-        <strong>Name:</strong> ${name}<br>
-        <strong>Email:</strong> ${email}<br>
-        <strong>Message:</strong> ${message || '(no message)'}
-    `;
-
-    // Optional: Clear the form
-    // userForm.reset();
 });
 
 
